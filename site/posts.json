@@ -1,10 +1,10 @@
 [
   {
-    "slug": "hello-world",
-    "title": "Hello, world!",
-    "date": "2026-11-20",
-    "summary": "My first post, and a quick tour of what the editor can do.",
+    "slug": "building-a-vpn-part-1-linux-things-we-should-know-about",
+    "title": "Building a VPN: part 1 - linux things we should know about",
+    "date": "2026-12-15",
+    "summary": "Before we begin our journey into building a vpn ,let's get the basics of linux networking out of the way. We don't have to delve deep into it but it is helpful in understanding the lifecycle of a request hitting the tun server. ",
     "draft": false,
-    "content": "<p>Welcome to my blog! This post was written in the editor, and it shows off the formatting you can use.</p><h2>Text styles</h2><p>You can write in <strong>bold</strong>, <em>italics</em>, <u>underline</u>, or <s>strikethrough</s>, and add <a href=\"https://example.com\">links</a>.</p><h2>Lists</h2><ul><li>Bullet lists</li><li>like this one</li></ul><ol><li>Numbered lists</li><li>work too</li></ol><h2>Quotes and code</h2><blockquote>A quote stands out from the rest of the post.</blockquote><pre>console.log(\"Code blocks keep their spacing.\");</pre><p>Edit or delete this post in the editor whenever you like.</p>"
+    "content": "<h3>File descriptor:</h3><p> A file descriptor is a non zero integer used to represent an opened file. When you open a network socket, it opens a file descriptor. It could also be a file, a pipe or a terminal. We use the <em>/dev/net/tun</em> file descriptor to with virtual network interfaces (which we will get to later) like TUN (which we will get to later)</p><p></p><p>How do we wait for updates to the file descriptors. Well using the <em>select() </em>function. This lets a program wait for activity on multiple file descriptors at the same time. However, select() is slow and scans through every single one of the descriptors. <em>epoll() </em>is a much better way to wait for updates. It only waits for active ready file descriptors O(ready events) and hence makes it scalable.</p><p></p><h3>virtual network interface:</h3><p>Virtual Network Interfaces mimic real hardware adapters. So we can build our own software to manipulate network traffic. While a physical network interface connects the kernel to hardware (like Ethernet card),  <em>/dev/net/tun</em> connects the kernel to a running application in user space. </p><p></p><p>When an application on the system sends traffic routed to tun0, the kernel passes the raw packet to /dev/net/tun. The user-space program receives it by calling <em>read(fd,..)</em> . When the user-space program receives data (e.g., decrypted packets from a remote VPN server) and calls <em>write(fd, ...)</em>, the kernel injects those packets into the network stack as if they had arrived over a physical wire on tun0.</p><p></p><p></p><p><strong><em>ioctl()</em></strong> lets users send specific commands and control parameters to kernel drivers. From google, the definition: </p><p>int ioctl(int fd, unsigned long request, ... /* argp */);</p><p></p><p>We can then use TUNSETIFF request code to bind an open file descriptor of /dev/net/tun</p><p> </p>"
   }
 ]
